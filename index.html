@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>ContaExpress MZ | Contas Google</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #0a2463 0%, #0d2b66 30%, #0a1a4a 100%);
+      color: #f0f4ff;
+      min-height: 100vh;
+    }
+
+    /* Fundo com as imagens de forma suave */
+    body {
+      background-image: url('IMG-20260608-WA0130.jpg'), url('IMG-20260608-WA0008.jpg');
+      background-size: 180px auto, 160px auto;
+      background-position: left 15px top 120px, right 15px bottom 80px;
+      background-repeat: no-repeat, no-repeat;
+      background-attachment: fixed, fixed;
+    }
+
+    /* Overlay azul translúcido */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 36, 99, 0.78);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* cabeçalho */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border-radius: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+    }
+    .logo {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 34px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #ffd966);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .header .tagline {
+      font-size: 16px;
+      color: #ccd9f0;
+      margin-top: 8px;
+    }
+    .badge {
+      background: rgba(255, 217, 102, 0.18);
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-size: 12px;
+      margin-top: 14px;
+      color: #ffdd88;
+      border: 1px solid rgba(255, 217, 102, 0.4);
+    }
+
+    /* navegação por abas - DUAS PÁGINAS VISÍVEIS */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .tab {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e0e7ff;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab i {
+      font-size: 16px;
+    }
+    .tab.active {
+      background: #ffcd4a;
+      color: #0a2463;
+      border-color: #ffcd4a;
+      box-shadow: 0 6px 18px rgba(255, 205, 74, 0.35);
+    }
+    .tab.active i {
+      color: #0a2463;
+    }
+
+    /* páginas - UMA OU OUTRA VISÍVEL */
+    .page {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* cards */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin: 28px 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      padding: 28px 24px;
+      flex: 1 1 280px;
+      min-width: 260px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #ffcd4a;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .card-icon {
+      font-size: 46px;
+      color: #ffcd4a;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffcd4a;
+      margin: 14px 0 12px;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 18px 0 16px;
+    }
+    .feature-list li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .feature-list li i {
+      color: #7dffb3;
+      width: 18px;
+    }
+    .tag {
+      background: rgba(255, 205, 74, 0.18);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+      border: 1px solid rgba(255, 205, 74, 0.4);
+    }
+
+    /* blocos de info */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 24px;
+      margin: 24px 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .info-block {
+      flex: 1;
+      text-align: center;
+    }
+    .info-block i {
+      font-size: 34px;
+      color: #ffcd4a;
+      margin-bottom: 10px;
+    }
+    .info-block h4 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .trust-banner {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 40px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin: 20px 0;
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .whatsapp-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 32px;
+      padding: 20px 28px;
+      margin: 24px 0;
+      gap: 16px;
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      backdrop-filter: blur(8px);
+    }
+    .btn-wa {
+      background: #25D366;
+      color: #0a1f44;
+      padding: 12px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .btn-wa:hover {
+      background: #128C7E;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* página de pagamento */
+    .pay-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin: 32px 0;
+    }
+    .method-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 40px;
+      padding: 32px 28px;
+      text-align: center;
+      flex: 1 1 280px;
+      border: 1px solid rgba(255, 205, 74, 0.6);
+      transition: 0.2s;
+    }
+    .method-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
+      border-color: #ffcd4a;
+    }
+    .method-card i {
+      font-size: 58px;
+      color: #ffcd4a;
+    }
+    .method-card h3 {
+      font-size: 29px;
+      margin: 14px 0 8px;
+    }
+    .phone-number {
+      font-size: 32px;
+      font-family: monospace;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 10px 20px;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 18px 0;
+      cursor: pointer;
+      border: 1px solid #ffcd4a;
+      color: #ffdd99;
+      letter-spacing: 2px;
+    }
+    .copy-btn {
+      background: #ffcd4a;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.2s;
+      color: #0a2463;
+    }
+    .copy-btn:hover {
+      background: #ffdd77;
+      transform: scale(0.98);
+    }
+
+    .steps {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 24px;
+      margin: 28px 0;
+      border-left: 5px solid #ffcd4a;
+    }
+    .steps ol {
+      margin-left: 24px;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: #b9c7e0;
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 16px;
+      }
+      .header h1 {
+        font-size: 26px;
+      }
+      .card h3 {
+        font-size: 22px;
+      }
+      .price {
+        font-size: 30px;
+      }
+      .phone-number {
+        font-size: 24px;
+      }
+      .tab {
+        padding: 8px 20px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">📱</div>
+    <h1>ContaExpress MZ</h1>
+    <div class="tagline">Crie sua conta Google em minutos, sem complicação</div>
+    <div class="badge"><i class="fas fa-shield-alt"></i> Serviço independente • sem vínculo com Google LLC</div>
+  </div>
+
+  <!-- DUAS ABAS - DUAS PÁGINAS NO MESMO HTML -->
+  <div class="nav-tabs">
+    <button class="tab active" id="tabContas"><i class="fas fa-layer-group"></i> Contas</button>
+    <button class="tab" id="tabPagamento"><i class="fas fa-money-bill-wave"></i> Pagamento</button>
+  </div>
+
+  <!-- ==================== PÁGINA 1 - CONTAS ==================== -->
+  <div id="pageContas" class="page active-page">
+    <div class="cards-container">
+      <!-- Conta Pronta -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Conta Pronta</h3>
+        <div class="price">100 MT</div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Email + senha entregues na hora</li>
+          <li><i class="fas fa-check-circle"></i> Conta 100% segura</li>
+          <li><i class="fas fa-check-circle"></i> Dados reais (pré-configurados)</li>
+          <li><i class="fas fa-check-circle"></i> Pronta para Play Store</li>
+        </ul>
+        <span class="tag"><i class="fas fa-clock"></i> Entrega imediata</span>
+      </div>
+
+      <!-- Conta Personalizada -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-user-pen"></i></div>
+        <h3>Conta Personalizada</h3>
+        <div class="price">150 MT</div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Criada com <strong>seu nome + sobrenome</strong></li>
+          <li><i class="fas fa-check-circle"></i> Com sua data de nascimento</li>
+          <li><i class="fas fa-check-circle"></i> Segurança máxima</li>
+          <li><i class="fas fa-check-circle"></i> Envio via SMS ou WhatsApp</li>
+        </ul>
+        <span class="tag"><i class="fas fa-hourglass-half"></i> Até 30 min após pagamento</span>
+      </div>
+
+      <!-- Diferencial Confiança -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-crown"></i></div>
+        <h3>Confiança Total</h3>
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> Contas com dados reais</li>
+          <li><i class="fas fa-check-circle"></i> Qualidade e segurança</li>
+          <li><i class="fas fa-check-circle"></i> Suporte ágil 30 min</li>
+          <li><i class="fas fa-check-circle"></i> Criador profissional</li>
+        </ul>
+        <div style="margin-top: 12px;"><i class="fas fa-trophy"></i> “EU CRIO, VOCÊ APROVEITA.”</div>
+      </div>
+    </div>
+
+    <!-- Entrega e suporte -->
+    <div class="info-row">
+      <div class="info-block">
+        <i class="fas fa-truck-fast"></i>
+        <h4>Entrega Rápida</h4>
+        <p>Conta enviada via SMS ou WhatsApp em até 30 minutos após confirmação do pagamento.</p>
+      </div>
+      <div class="info-block">
+        <i class="fas fa-headset"></i>
+        <h4>Suporte 30 min</h4>
+        <p>Atendimento via WhatsApp ou SMS. Estamos sempre online.</p>
+      </div>
+    </div>
+
+    <!-- Selos de qualidade -->
+    <div class="trust-banner">
+      <span><i class="fas fa-shield-heart"></i> CONTA S 100% SEGURAS</span>
+      <span><i class="fas fa-id-card"></i> DADOS REAIS</span>
+      <span><i class="fab fa-google-play"></i> PLAY STORE PRONTO</span>
+      <span><i class="fas fa-gem"></i> QUALIDADE E CONFIANÇA</span>
+    </div>
+
+    <!-- WhatsApp suporte -->
+    <div class="whatsapp-card">
+      <div>
+        <i class="fab fa-whatsapp" style="font-size: 32px; color:#25D366;"></i>
+        <strong style="margin-left: 6px;">Atendimento e pedidos</strong>
+        <p style="margin-top: 5px;">Fale connosco para contratar ou esclarecer dúvidas.</p>
+      </div>
+      <a href="https://wa.me/258858896455?text=Olá!%20Quero%20adquirir%20uma%20conta%20Google" class="btn-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 2 - PAGAMENTO ==================== -->
+  <div id="pagePagamento" class="page">
+    <h3 style="font-size: 26px; margin-bottom: 8px;"><i class="fas fa-credit-card"></i> Métodos de Pagamento</h3>
+    <p style="margin-bottom: 20px; opacity: 0.9;">Escolha a opção mais conveniente e finalize o pedido em poucos minutos.</p>
+
+    <div class="pay-methods">
+      <!-- eMola -->
+      <div class="method-card">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>eMola</h3>
+        <div class="phone-number" data-number="866779566">866779566</div>
+        <button class="copy-btn" data-number="866779566"><i class="far fa-copy"></i> Copiar número</button>
+        <p style="margin-top: 16px; font-size: 13px;"><i class="fas fa-check"></i> Confirmação em minutos</p>
+      </div>
+
+      <!-- M-Pesa -->
+      <div class="method-card">
+        <i class="fas fa-phone-volume"></i>
+        <h3>M-Pesa</h3>
+        <div class="phone-number" data-number="858896455">858896455</div>
+        <button class="copy-btn" data-number="858896455"><i class="far fa-copy"></i> Copiar número</button>
+        <p style="margin-top: 16px; font-size: 13px;"><i class="fas fa-clock"></i> Envie o comprovante</p>
+      </div>
+    </div>
+
+    <!-- Instruções passo a passo -->
+    <div class="steps">
+      <i class="fas fa-list-check" style="font-size: 20px; margin-right: 8px;"></i>
+      <strong>Como finalizar o seu pedido:</strong>
+      <ol>
+        <li>Pague para o número escolhido: <strong>eMola 866779566</strong> ou <strong>M-Pesa 858896455</strong>.</li>
+        <li>Envie o comprovante + tipo de conta desejada (<strong>Pronta 100 MT</strong> ou <strong>Personalizada 150 MT</strong>) via <strong>WhatsApp: 858896455</strong> ou SMS.</li>
+        <li>Se for Conta Personalizada, informe: <strong>Nome, Sobrenome e Data de Nascimento</strong>.</li>
+        <li>Você receberá os dados de acesso em até <strong>30 minutos</strong>.</li>
+      </ol>
+    </div>
+
+    <div style="display: flex; justify-content: center; margin: 20px 0 10px;">
+      <a href="https://wa.me/258858896455?text=Olá!%20Acabei%20de%20fazer%20o%20pagamento%20da%20conta%20Google" class="btn-wa" target="_blank" style="background: #128C7E; color: white;">
+        <i class="fab fa-whatsapp"></i> Enviar comprovante no WhatsApp
+      </a>
+    </div>
+
+    <div style="background: rgba(0, 0, 0, 0.3); border-radius: 28px; padding: 16px; text-align: center; margin-top: 16px; backdrop-filter: blur(4px);">
+      <i class="fas fa-headset"></i> Dúvidas? Suporte rápido | WhatsApp: <strong>858896455</strong>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-exclamation-triangle"></i> Aviso: Serviço independente. Não temos vínculo com o Google LLC.</p>
+    <p>© 2026 ContaExpress MZ — Moçambique | Contas seguras e personalizadas</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Abas de navegação - alterna entre as duas páginas
+    const tabContas = document.getElementById('tabContas');
+    const tabPag = document.getElementById('tabPagamento');
+    const pageContas = document.getElementById('pageContas');
+    const pagePag = document.getElementById('pagePagamento');
+
+    function switchTo(page) {
+      if (page === 'contas') {
+        pageContas.classList.add('active-page');
+        pagePag.classList.remove('active-page');
+        tabContas.classList.add('active');
+        tabPag.classList.remove('active');
+      } else {
+        pageContas.classList.remove('active-page');
+        pagePag.classList.add('active-page');
+        tabContas.classList.remove('active');
+        tabPag.classList.add('active');
+      }
+    }
+
+    tabContas.addEventListener('click', () => switchTo('contas'));
+    tabPag.addEventListener('click', () => switchTo('pagamento'));
+
+    // Sistema de notificações
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.innerText = msg;
+      toast.style.position = 'fixed';
+      toast.style.bottom = '30px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.backgroundColor = '#ffcd4a';
+      toast.style.color = '#0a2463';
+      toast.style.padding = '10px 24px';
+      toast.style.borderRadius = '50px';
+      toast.style.fontWeight = 'bold';
+      toast.style.fontSize = '14px';
+      toast.style.zIndex = '9999';
+      toast.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+      toast.style.fontFamily = 'inherit';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2100);
+    }
+
+    // Copiar números (botões)
+    const copyBtns = document.querySelectorAll('.copy-btn');
+    copyBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const num = this.getAttribute('data-number');
+        if (num) {
+          navigator.clipboard.writeText(num).then(() => {
+            showToast(`📋 Número ${num} copiado!`);
+          }).catch(() => {
+            showToast(`Copie manualmente: ${num}`);
+          });
+        }
+      });
+    });
+
+    // Clicar nos números também copia
+    const phoneNumbers = document.querySelectorAll('.phone-number');
+    phoneNumbers.forEach(el => {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function() {
+        const num = this.getAttribute('data-number') || this.innerText.trim();
+        if (num) {
+          navigator.clipboard.writeText(num).then(() => {
+            showToast(`✅ ${num} copiado com sucesso!`);
+          }).catch(() => {});
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
